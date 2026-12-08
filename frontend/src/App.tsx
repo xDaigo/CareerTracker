@@ -20,6 +20,7 @@ import ApplicationForm from "./components/ApplicationForm";
 import ApplicationFilters from "./components/ApplicationFilters";
 import type { Filters } from "./components/ApplicationFilters";
 import ApplicationCharts from "./components/ApplicationCharts";
+import { exportApplicationsToCsv } from "./utils/exportCsv";
 
 const initialFilters: Filters = {
   search: "",
@@ -257,16 +258,32 @@ function App() {
                   Job Applications
                 </h2>
 
-                <button
-                  onClick={handleAdd}
-                  disabled={busy || showForm}
-                  className="rounded-lg bg-blue-600
-                             px-4 py-2 text-white
-                             hover:bg-blue-500
-                             disabled:opacity-50"
-                >
-                  + Add Application
-                </button>
+                <div className="flex flex-wrap gap-3">
+
+  <button
+    onClick={() =>
+      exportApplicationsToCsv(filteredApplications)
+    }
+    disabled={filteredApplications.length === 0}
+    className="rounded-lg border border-slate-700
+               px-4 py-2 text-slate-300
+               hover:bg-slate-800
+               disabled:opacity-50"
+  >
+    Export CSV
+  </button>
+
+  <button
+    onClick={handleAdd}
+    disabled={busy || showForm}
+    className="rounded-lg bg-blue-600 px-4 py-2
+               text-white hover:bg-blue-500
+               disabled:opacity-50"
+  >
+    + Add Application
+  </button>
+
+</div>
 
               </div>
 
